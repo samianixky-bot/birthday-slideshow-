@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+/* Background glow */
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at top, #ff4d6d33, transparent 60%),
+                radial-gradient(circle at bottom, #ffb6c133, transparent 60%);
+    z-index:0;
+}
+
+.vignette{
+    position:absolute;
+    width:100%;
+    height:100%;
+    box-shadow: inset 0 0 150px rgba(0,0,0,0.8);
+    z-index:1;
+}
+
+/* particles */
+.particle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.5;
+    animation:floatUp 12s linear infinite;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh); opacity:0;}
+    20%{opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+
+.slider{
+    position:relative;
+    width:100%;
+    height:100vh;
+    z-index:2;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transform:scale(1.1);
+    animation:fadeZoom 24s infinite;
+}
+
+.slide:nth-child(1){animation-delay:0s;}
+.slide:nth-child(2){animation-delay:6s;}
+.slide:nth-child(3){animation-delay:12s;}
+.slide:nth-child(4){animation-delay:18s;}
+
+@keyframes fadeZoom{
+    0%{opacity:0; transform:scale(1.1);}
+    10%{opacity:1; transform:scale(1);}
+    25%{opacity:1;}
+    35%{opacity:0;}
+    100%{opacity:0;}
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:40px;
+    border-radius:20px;
+    max-width:750px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 50px rgba(0,0,0,0.6);
+}
+
+h1{
+    font-family:'Playfair Display', serif;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-family:'Poppins', sans-serif;
+    font-size:1.2rem;
+    line-height:1.8;
+    color:#ffe6ea;
+}
+
+.signature{
+    margin-top:25px;
+    font-size:1.3rem;
+    font-weight:600;
+    color:#ffd1dc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO (AUTOPLAY MUSIC) -->
+<audio id="bgMusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8a6d0d2d7.mp3?filename=romantic-piano-ambient-110599.mp3" type="audio/mpeg">
+</audio>
+
+<div class="bg"></div>
+<div class="vignette"></div>
+
+<script>
+// Floating particles
+for(let i=0;i<35;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(6+Math.random()*10)+"s";
+    document.body.appendChild(p);
+}
+
+// Force play (helps mobile browsers)
+window.addEventListener("click", ()=>{
+    document.getElementById("bgMusic").play();
+});
+</script>
+
+<div class="slider">
+
+    <div class="slide">
+        <div class="card">
+            <h1>💍 Happy Birthday My Love ❤️</h1>
+            <p>
+                You are the most precious part of my life.<br>
+                Today, I celebrate your beauty, your heart, and your soul.
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="card">
+            <h1>🌹 My Queen</h1>
+            <p>
+                Loving you feels like a forever wedding day.<br>
+                You complete my world in every way.
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="card">
+            <h1>✨ My Prayer For You</h1>
+            <p>
+                May joy follow you everywhere you go.<br>
+                May your life always shine with love and peace.
+            </p>
+        </div>
+    </div>
+
+    <div class="slide">
+        <div class="card">
+            <h1>❤️ Forever Yours</h1>
+            <p>
+                I choose you today, tomorrow, and always.<br>
+                Happy Birthday my everything ❤️
+            </p>
+
+            <div class="signature">
+                — From Gavix Hub ❤️
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
